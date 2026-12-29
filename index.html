@@ -367,6 +367,12 @@
       letter-spacing: -.8px;
     }
 
+    #statTopCC1, #statTopCC2 {
+      font-size: 19px;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
     .stat-note {
       color: var(--muted);
       font-size: 11px;
@@ -750,15 +756,15 @@
             </div>
 
             <div class="stat-card">
-              <div class="stat-label">Total Awards</div>
-              <div class="stat-value positive" id="statAwards">—</div>
-              <div class="stat-note">Points awarded</div>
+              <div class="stat-label">TOP CC #1</div>
+              <div class="stat-value" id="statTopCC1">—</div>
+              <div class="stat-note" id="statTopCC1Points">Leading contingent</div>
             </div>
 
             <div class="stat-card">
-              <div class="stat-label">Net PR Points</div>
-              <div class="stat-value" id="statNet">—</div>
-              <div class="stat-note" id="statTransactions">— transactions</div>
+              <div class="stat-label">TOP CC #2</div>
+              <div class="stat-value" id="statTopCC2">—</div>
+              <div class="stat-note" id="statTopCC2Points">Second-ranked contingent</div>
             </div>
           </div>
 
@@ -1494,20 +1500,30 @@
       $("statActivities").textContent =
         formatNumber(statistics.activeActivities);
 
-      $("statAwards").textContent =
-        formatNumber(statistics.totalAwards);
+      const rankedContingents = [...(result.contingents || [])].sort((a, b) => {
+        const pointsDifference = Number(b.totalPoints || 0) - Number(a.totalPoints || 0);
+        if (pointsDifference !== 0) return pointsDifference;
+        return String(a.contingentName || "").localeCompare(String(b.contingentName || ""));
+      });
 
-      $("statNet").textContent =
-        formatNumber(statistics.netPoints);
+      const topOne = rankedContingents[0];
+      const topTwo = rankedContingents[1];
 
-      $("statNet").className =
-        "stat-value " +
-        (Number(statistics.netPoints || 0) < 0 ? "negative" : "positive");
+      $("statTopCC1").textContent = topOne
+        ? (topOne.contingentName || topOne.contingentCode || "Unnamed contingent")
+        : "—";
+      $("statTopCC1Points").textContent = topOne
+        ? `${formatNumber(topOne.totalPoints)} Net PR Points`
+        : "No contingent ranked";
 
-      $("statTransactions").textContent =
-        formatNumber(statistics.transactions) + " transactions";
+      $("statTopCC2").textContent = topTwo
+        ? (topTwo.contingentName || topTwo.contingentCode || "Unnamed contingent")
+        : "—";
+      $("statTopCC2Points").textContent = topTwo
+        ? `${formatNumber(topTwo.totalPoints)} Net PR Points`
+        : "No second contingent";
 
-      renderContingents(result.contingents || []);
+      renderContingents(rankedContingents);
 
     }
 
