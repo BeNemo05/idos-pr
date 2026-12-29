@@ -1,0 +1,2408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>IDOS PR | Public Relations</title>
+
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --ink: #172033;
+      --muted: #778198;
+      --line: #e7eaf0;
+      --nav: #101827;
+      --nav2: #1c2a40;
+      --accent: #7057e8;
+      --accent-light: #f0edff;
+      --green: #15966b;
+      --green-light: #e8f7f0;
+      --red: #d64c5b;
+      --red-light: #fff0f1;
+      --amber: #b7791f;
+      --amber-light: #fff7e8;
+      --radius: 15px;
+      --shadow: 0 8px 30px rgba(20,30,55,.055);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .hidden { display: none !important; }
+
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(112,87,232,.24), transparent 35%),
+        radial-gradient(circle at 90% 85%, rgba(21,150,107,.15), transparent 32%),
+        #101827;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: white;
+      border-radius: 22px;
+      padding: 38px;
+      box-shadow: 0 25px 80px rgba(0,0,0,.25);
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--accent);
+      color: white;
+      font-size: 19px;
+      font-weight: 850;
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+    }
+
+    .login-card h1 {
+      font-size: 27px;
+      margin: 0 0 7px;
+      letter-spacing: -.8px;
+    }
+
+    .login-card > p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 28px;
+      line-height: 1.6;
+    }
+
+    .field { margin-bottom: 17px; }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 750;
+      margin-bottom: 8px;
+      color: #4e5870;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #dfe3eb;
+      border-radius: 10px;
+      outline: none;
+      background: white;
+      color: var(--ink);
+      transition: .2s;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(112,87,232,.11);
+    }
+
+    .field textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-weight: 750;
+      font-size: 13px;
+      transition: .18s;
+    }
+
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: #5d45d2; }
+
+    .btn-dark {
+      background: var(--nav);
+      color: white;
+    }
+
+    .btn-light {
+      background: #f0f2f7;
+      color: #344057;
+    }
+
+    .btn-danger {
+      background: var(--red-light);
+      color: var(--red);
+    }
+
+    .btn-success {
+      background: var(--green-light);
+      color: var(--green);
+    }
+
+    .btn-block { width: 100%; }
+
+    .login-error {
+      color: var(--red);
+      background: var(--red-light);
+      padding: 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 245px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: var(--nav);
+      color: white;
+      min-height: 100vh;
+      padding: 25px 17px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 9px 28px;
+    }
+
+    .sidebar-brand .brand-mark {
+      width: 39px;
+      height: 39px;
+      font-size: 15px;
+      margin: 0;
+      border-radius: 11px;
+    }
+
+    .sidebar-brand strong {
+      display: block;
+      font-size: 16px;
+      letter-spacing: -.3px;
+    }
+
+    .sidebar-brand span {
+      display: block;
+      color: #9ba8bd;
+      font-size: 10px;
+      margin-top: 3px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .nav-label {
+      color: #7f8ca3;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      padding: 10px 11px;
+      text-transform: uppercase;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 13px;
+      border: 0;
+      background: transparent;
+      color: #b9c3d3;
+      border-radius: 10px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 650;
+      margin-bottom: 4px;
+    }
+
+    .nav-btn:hover { background: var(--nav2); color: white; }
+
+    .nav-btn.active {
+      background: #2a3150;
+      color: white;
+      box-shadow: inset 3px 0 var(--accent);
+    }
+
+    .nav-icon {
+      width: 20px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      border-top: 1px solid #293448;
+      padding: 18px 8px 0;
+    }
+
+    .operator-name {
+      font-size: 13px;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+    }
+
+    .operator-role {
+      color: #9ba8bd;
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    .logout-btn {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      border: 1px solid #354258;
+      color: #d0d7e2;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 12px;
+    }
+
+    .main-area { min-width: 0; }
+
+    .topbar {
+      height: 72px;
+      padding: 0 34px;
+      background: white;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .topbar h2 {
+      font-size: 18px;
+      margin: 0;
+      letter-spacing: -.4px;
+    }
+
+    .fest-label {
+      color: var(--muted);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .content {
+      padding: 30px 34px 55px;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    .page-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .page-heading h1 {
+      font-size: 25px;
+      margin: 0 0 6px;
+      letter-spacing: -.8px;
+    }
+
+    .page-heading p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card, .panel, .contingent-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card { padding: 20px; }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .stat-value {
+      font-size: 27px;
+      font-weight: 850;
+      margin-top: 12px;
+      letter-spacing: -.8px;
+    }
+
+    .stat-note {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .positive { color: var(--green); }
+    .negative { color: var(--red); }
+
+    .panel {
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .panel-heading h3 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -.3px;
+    }
+
+    .panel-heading p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .contingent-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .contingent-card {
+      padding: 19px;
+      transition: .18s;
+    }
+
+    .contingent-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(20,30,55,.09);
+    }
+
+    .contingent-code {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 850;
+      letter-spacing: .7px;
+    }
+
+    .contingent-card h3 {
+      font-size: 16px;
+      margin: 8px 0 4px;
+    }
+
+    .contingent-college {
+      color: var(--muted);
+      font-size: 11px;
+      min-height: 30px;
+    }
+
+    .contingent-points {
+      font-size: 27px;
+      font-weight: 850;
+      letter-spacing: -.8px;
+      margin: 15px 0;
+    }
+
+    .contingent-card .btn { width: 100%; }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 17px;
+    }
+
+    .toolbar input, .toolbar select {
+      min-width: 180px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 9px;
+      outline: none;
+      color: var(--ink);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 680px;
+    }
+
+    th {
+      color: #8790a3;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px 10px;
+      border-bottom: 1px solid #f0f1f5;
+      font-size: 12px;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .muted { color: var(--muted); }
+
+    .pill {
+      display: inline-block;
+      border-radius: 30px;
+      padding: 5px 9px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .pill-active { background: var(--green-light); color: var(--green); }
+    .pill-inactive { background: #f0f1f5; color: #778198; }
+    .pill-positive { background: var(--green-light); color: var(--green); }
+    .pill-negative { background: var(--red-light); color: var(--red); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 17px;
+    }
+
+    .form-grid .full { grid-column: 1 / -1; }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 5px;
+    }
+
+    .inline-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .inline-actions .btn {
+      padding: 7px 10px;
+      font-size: 11px;
+    }
+
+    .notice {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--accent-light);
+      color: #5743bd;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 38px 15px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--ink);
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      max-width: min(400px, calc(100vw - 44px));
+      padding: 14px 18px;
+      border-radius: 11px;
+      background: #172033;
+      color: white;
+      font-size: 13px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.2);
+      z-index: 1000;
+      line-height: 1.5;
+    }
+
+    .toast.error { background: #a92e3b; }
+    .toast.success { background: #147b5b; }
+
+    .loading {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .detail-box {
+      background: #f7f8fb;
+      border: 1px solid var(--line);
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .mobile-menu { display: none; }
+
+    @media(max-width: 1050px) {
+      .contingent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media(max-width: 760px) {
+      .app-shell { display: block; }
+
+      .sidebar {
+        position: fixed;
+        z-index: 50;
+        left: -260px;
+        top: 0;
+        width: 245px;
+        transition: left .22s;
+      }
+
+      .sidebar.open { left: 0; }
+
+      .mobile-menu {
+        display: inline-block;
+        border: 0;
+        background: #f0f1f6;
+        border-radius: 8px;
+        padding: 8px 11px;
+        font-size: 18px;
+      }
+
+      .topbar { padding: 0 17px; height: 65px; }
+      .topbar h2 { font-size: 15px; }
+      .fest-label { font-size: 10px; }
+      .content { padding: 22px 15px 40px; }
+      .page-heading h1 { font-size: 22px; }
+      .contingent-grid { grid-template-columns: 1fr; }
+      .stats-grid { gap: 10px; }
+      .stat-card { padding: 15px; }
+      .stat-value { font-size: 22px; }
+      .panel { padding: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .full { grid-column: auto; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <section id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark">PR</div>
+      <h1>IDOS PR</h1>
+      <p>Public Relations Operations Portal<br>Sign in using your existing IDOS operator account.</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="festId">FEST ID</label>
+          <input id="festId" type="text" placeholder="Enter Fest ID" required autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="email">OPERATOR EMAIL</label>
+          <input id="email" type="email" placeholder="operator@example.com" required autocomplete="username">
+        </div>
+
+        <div class="field">
+          <label for="pin">SIX-DIGIT PIN</label>
+          <input id="pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" required autocomplete="current-password">
+        </div>
+
+        <div id="loginError" class="login-error hidden"></div>
+        <button id="loginButton" class="btn btn-primary btn-block" type="submit">Sign in to PR Portal</button>
+      </form>
+
+      <p style="margin:22px 0 0;font-size:11px;text-align:center;">
+        IDOS 2.0 · Independent PR module
+      </p>
+    </div>
+  </section>
+
+
+  <!-- APPLICATION -->
+  <div id="appShell" class="app-shell hidden">
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">PR</div>
+        <div>
+          <strong>IDOS 2.0</strong>
+          <span>Public Relations</span>
+        </div>
+      </div>
+
+      <div class="nav-label">Workspace</div>
+
+      <button class="nav-btn active" data-page="overview">
+        <span class="nav-icon">▦</span> Overview
+      </button>
+
+      <button class="nav-btn" data-page="activities" data-permission="PR_ACTIVITIES_MANAGE">
+        <span class="nav-icon">◎</span> Activities
+      </button>
+
+      <button class="nav-btn" data-page="points" data-permission="PR_POINTS_MANAGE">
+        <span class="nav-icon">＋</span> Award / Deduct Points
+      </button>
+
+      <button class="nav-btn" data-page="history" data-permission="PR_HISTORY_VIEW">
+        <span class="nav-icon">↗</span> Transaction History
+      </button>
+
+      <div class="sidebar-bottom">
+        <div id="operatorName" class="operator-name">Operator</div>
+        <div id="operatorRole" class="operator-role">Role</div>
+        <button id="logoutButton" class="logout-btn">↪ &nbsp; Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button id="mobileMenu" class="mobile-menu" aria-label="Open menu">☰</button>
+          <h2 id="topTitle">Overview</h2>
+        </div>
+        <div id="festLabel" class="fest-label">Loading fest...</div>
+      </header>
+
+      <div class="content">
+
+        <!-- OVERVIEW -->
+        <section id="page-overview" class="page">
+          <div class="page-heading">
+            <div>
+              <h1>PR Overview</h1>
+              <p>Monitor contingent performance and public relations points.</p>
+            </div>
+            <button class="btn btn-light" id="refreshDashboard">↻ Refresh</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Active Contingents</div>
+              <div class="stat-value" id="statContingents">—</div>
+              <div class="stat-note">Participating contingents</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-label">Active Activities</div>
+              <div class="stat-value" id="statActivities">—</div>
+              <div class="stat-note">Available PR activities</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-label">Total Awards</div>
+              <div class="stat-value positive" id="statAwards">—</div>
+              <div class="stat-note">Points awarded</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-label">Net PR Points</div>
+              <div class="stat-value" id="statNet">—</div>
+              <div class="stat-note" id="statTransactions">— transactions</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Contingent Standings</h3>
+                <p>Current points calculated from the transaction ledger.</p>
+              </div>
+            </div>
+            <div id="contingentGrid" class="contingent-grid">
+              <div class="loading">Loading contingents...</div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ACTIVITIES -->
+        <section id="page-activities" class="page hidden">
+          <div class="page-heading">
+            <div>
+              <h1>PR Activities</h1>
+              <p>Create and manage activities used for point awards and deductions.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3 id="activityFormTitle">Create Activity</h3>
+                <p>Maximum points are a reference only and do not enforce a cap.</p>
+              </div>
+            </div>
+
+            <form id="activityForm">
+              <input type="hidden" id="activityId">
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="activityName">ACTIVITY NAME *</label>
+                  <input id="activityName" maxlength="150" required placeholder="e.g. Social Media Promotion">
+                </div>
+
+                <div class="field">
+                  <label for="activityMaxPoints">REFERENCE MAXIMUM POINTS</label>
+                  <input id="activityMaxPoints" type="number" min="0.01" max="1000000" step="any" placeholder="Optional">
+                </div>
+
+                <div class="field full">
+                  <label for="activityDescription">DESCRIPTION</label>
+                  <textarea id="activityDescription" maxlength="1000" placeholder="Describe the activity and expected completion..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button id="saveActivityButton" class="btn btn-primary" type="submit">Create Activity</button>
+                <button id="cancelActivityEdit" class="btn btn-light hidden" type="button">Cancel edit</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Activity Register</h3>
+                <p>Inactive activities remain in historical transaction records.</p>
+              </div>
+              <button id="refreshActivities" class="btn btn-light">↻ Refresh</button>
+            </div>
+
+            <div class="toolbar">
+              <input id="activitySearch" type="search" placeholder="Search activities...">
+              <select id="activityStatusFilter">
+                <option value="ALL">All activities</option>
+                <option value="ACTIVE">Active</option>
+                <option value="INACTIVE">Inactive</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Activity</th>
+                    <th>Reference points</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="activitiesTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- POINTS -->
+        <section id="page-points" class="page hidden">
+          <div class="page-heading">
+            <div>
+              <h1>Award / Deduct Points</h1>
+              <p>Record activity-linked or manual PR point transactions.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="notice">
+              Points are entered as positive numbers. The transaction type determines whether they are added or deducted. Every transaction requires a reason.
+            </div>
+
+            <form id="transactionForm">
+              <div class="form-grid">
+
+                <div class="field">
+                  <label for="transactionContingent">CONTINGENT *</label>
+                  <select id="transactionContingent" required>
+                    <option value="">Select contingent</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="transactionType">TRANSACTION TYPE *</label>
+                  <select id="transactionType" required>
+                    <option value="ACTIVITY_AWARD">Activity Award (+)</option>
+                    <option value="ACTIVITY_DEDUCTION">Activity Deduction (−)</option>
+                    <option value="MANUAL_ADD">Manual Addition (+)</option>
+                    <option value="MANUAL_DEDUCT">Manual Deduction (−)</option>
+                  </select>
+                </div>
+
+                <div id="activityField" class="field full">
+                  <label for="transactionActivity">PR ACTIVITY *</label>
+                  <select id="transactionActivity">
+                    <option value="">Select activity</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="transactionPoints">POINTS *</label>
+                  <input id="transactionPoints" type="number" min="0.01" max="1000000" step="any" required placeholder="Enter points">
+                </div>
+
+                <div class="field">
+                  <label for="transactionReason">REASON *</label>
+                  <input id="transactionReason" maxlength="500" required placeholder="Reason for this transaction">
+                </div>
+
+                <div class="field full">
+                  <label for="transactionRemarks">REMARKS</label>
+                  <textarea id="transactionRemarks" maxlength="1000" placeholder="Additional details (optional)"></textarea>
+                </div>
+
+              </div>
+
+              <div class="form-actions">
+                <button id="submitTransaction" class="btn btn-primary" type="submit">Record Transaction</button>
+                <button id="resetTransaction" class="btn btn-light" type="reset">Clear form</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+
+        <!-- HISTORY -->
+        <section id="page-history" class="page hidden">
+          <div class="page-heading">
+            <div>
+              <h1>Transaction History</h1>
+              <p>Review awards, deductions, reasons and transaction audit records.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Select Contingent</h3>
+                <p>View the complete PR points ledger for a contingent.</p>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <select id="historyContingent">
+                <option value="">Select contingent</option>
+              </select>
+              <button id="loadHistory" class="btn btn-primary">Load History</button>
+            </div>
+
+            <div id="historySummary" class="detail-box hidden"></div>
+
+            <div class="table-wrap" style="margin-top:18px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Activity</th>
+                    <th>Reason</th>
+                    <th>Points</th>
+                    <th>Recorded by</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTable">
+                  <tr><td colspan="7" class="empty-state">Select a contingent to view its history.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="transactionEditPanel" class="panel hidden">
+            <div class="panel-heading">
+              <div>
+                <h3>Edit Your Transaction</h3>
+                <p>Only the original creator can edit a transaction. An edit reason is mandatory.</p>
+              </div>
+            </div>
+
+            <form id="editTransactionForm">
+              <input type="hidden" id="editTransactionId">
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="editPoints">POINTS *</label>
+                  <input id="editPoints" type="number" min="0.01" max="1000000" step="any" required>
+                </div>
+
+                <div class="field">
+                  <label for="editReason">ORIGINAL TRANSACTION REASON *</label>
+                  <input id="editReason" maxlength="500" required>
+                </div>
+
+                <div class="field full">
+                  <label for="editRemarks">REMARKS</label>
+                  <textarea id="editRemarks" maxlength="1000"></textarea>
+                </div>
+
+                <div class="field full">
+                  <label for="editAuditReason">WHY ARE YOU EDITING THIS TRANSACTION? *</label>
+                  <textarea id="editAuditReason" maxlength="500" required placeholder="Explain why this correction is necessary..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button id="saveTransactionEdit" class="btn btn-primary" type="submit">Save Changes</button>
+                <button id="cancelTransactionEdit" class="btn btn-light" type="button">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="auditPanel" class="panel hidden">
+            <div class="panel-heading">
+              <div>
+                <h3>Transaction Audit Trail</h3>
+                <p>Previous and updated values recorded during edits.</p>
+              </div>
+              <button id="closeAudit" class="btn btn-light">Close</button>
+            </div>
+            <div id="auditContent"></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+
+  <script>
+    "use strict";
+
+    /* =====================================================
+       CONFIGURATION
+       ===================================================== */
+
+    const PR_API_URL =
+      "https://idos-pr-api.naeembadagi2.workers.dev/";
+
+    const SESSION_KEY = "IDOS_PR_SESSION_TOKEN";
+
+    const DEVICE_INFO =
+      navigator.userAgent.substring(0, 240);
+
+    const state = {
+      token: "",
+      operator: null,
+      fest: null,
+      permissions: {},
+      dashboard: null,
+      contingents: [],
+      activities: [],
+      history: [],
+      selectedContingent: "",
+      toastTimer: null
+    };
+
+
+    /* =====================================================
+       DOM HELPERS
+       ===================================================== */
+
+    const $ = id => document.getElementById(id);
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function formatNumber(value) {
+      return Number(value || 0).toLocaleString("en-IN", {
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatDate(value) {
+      if (!value) return "—";
+
+      const date = new Date(value);
+
+      if (!Number.isFinite(date.getTime())) {
+        return String(value);
+      }
+
+      return date.toLocaleString("en-IN", {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+    }
+
+    function showToast(message, type = "success") {
+      const toast = $("toast");
+
+      toast.textContent = message;
+      toast.className = "toast " + type;
+
+      clearTimeout(state.toastTimer);
+
+      state.toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 4000);
+    }
+
+    function setButtonLoading(button, loading, loadingText = "Please wait...") {
+      if (!button) return;
+
+      if (loading) {
+        button.dataset.originalText = button.textContent;
+        button.disabled = true;
+        button.textContent = loadingText;
+      } else {
+        button.disabled = false;
+
+        if (button.dataset.originalText) {
+          button.textContent = button.dataset.originalText;
+        }
+      }
+    }
+
+    function showLoginError(message) {
+      $("loginError").textContent = message;
+      $("loginError").classList.remove("hidden");
+    }
+
+    function clearLoginError() {
+      $("loginError").textContent = "";
+      $("loginError").classList.add("hidden");
+    }
+
+
+    /* =====================================================
+       API COMMUNICATION
+       ===================================================== */
+
+    async function api(action, payload = {}) {
+
+      const response = await fetch(PR_API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          action: action,
+          payload: payload
+        })
+      });
+
+      let result;
+
+      try {
+        result = await response.json();
+      } catch (error) {
+        throw new Error("The PR API returned an invalid response.");
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          result.message ||
+          "API request failed with HTTP " + response.status
+        );
+      }
+
+      // Apps Script router response envelope.
+      if (!result || result.success !== true) {
+        throw new Error(
+          result && result.message
+            ? result.message
+            : "The PR API request failed."
+        );
+      }
+
+      const data = result.data;
+
+      if (data && data.success === false) {
+        throw new Error(data.message || "PR operation failed.");
+      }
+
+      return data;
+    }
+
+    function withToken(payload = {}) {
+      return {
+        ...payload,
+        prToken: state.token
+      };
+    }
+
+
+    /* =====================================================
+       SESSION AND AUTHENTICATION
+       ===================================================== */
+
+    async function login(festId, email, pin) {
+
+      const result = await api("pr.login", {
+        festId: festId,
+        email: email,
+        pin: pin,
+        deviceInfo: DEVICE_INFO
+      });
+
+      if (!result.prToken) {
+        throw new Error("Login succeeded but no PR session token was returned.");
+      }
+
+      state.token = result.prToken;
+
+      // Dedicated PR token. Never uses the Scanner token.
+      sessionStorage.setItem(SESSION_KEY, state.token);
+
+      await validateSession();
+
+      await enterApplication();
+    }
+
+    async function validateSession() {
+
+      const result = await api("pr.validateSession", {
+        prToken: state.token
+      });
+
+      if (!result || result.valid !== true) {
+        throw new Error("Your PR session is invalid. Please log in again.");
+      }
+
+      state.operator = result.operator || {};
+      state.fest = result.fest || {};
+      state.permissions = result.permissions || {};
+
+      if (state.permissions.PR_VIEW !== true) {
+        throw new Error("Your account does not have PR viewing permission.");
+      }
+
+    }
+
+    async function logout() {
+
+      const token = state.token;
+
+      try {
+        if (token) {
+          await api("pr.logout", {
+            prToken: token
+          });
+        }
+      } catch (error) {
+        console.warn("PR logout request:", error.message);
+      }
+
+      clearLocalSession();
+    }
+
+    function clearLocalSession() {
+
+      sessionStorage.removeItem(SESSION_KEY);
+
+      state.token = "";
+      state.operator = null;
+      state.fest = null;
+      state.permissions = {};
+      state.dashboard = null;
+      state.contingents = [];
+      state.activities = [];
+      state.history = [];
+
+      $("appShell").classList.add("hidden");
+      $("loginScreen").classList.remove("hidden");
+      $("loginForm").reset();
+      clearLoginError();
+
+    }
+
+    async function restoreSession() {
+
+      const token = sessionStorage.getItem(SESSION_KEY);
+
+      if (!token) return;
+
+      state.token = token;
+
+      try {
+
+        await validateSession();
+        await enterApplication();
+
+      } catch (error) {
+
+        clearLocalSession();
+        showLoginError(
+          "Your previous PR session is no longer valid. Please sign in again."
+        );
+
+      }
+
+    }
+
+
+    /* =====================================================
+       APPLICATION INITIALISATION
+       ===================================================== */
+
+    async function enterApplication() {
+
+      $("loginScreen").classList.add("hidden");
+      $("appShell").classList.remove("hidden");
+
+      $("operatorName").textContent =
+        state.operator.fullName || state.operator.name || "Operator";
+
+      $("operatorRole").textContent =
+        state.operator.role || "Operator";
+
+      $("festLabel").textContent = [
+        state.fest.festName,
+        state.fest.edition,
+        state.fest.festId
+      ].filter(Boolean).join(" · ");
+
+      applyPermissions();
+
+      await loadAllData();
+
+      showPage("overview");
+
+    }
+
+    function applyPermissions() {
+
+      document.querySelectorAll("[data-permission]").forEach(element => {
+
+        const permission = element.dataset.permission;
+
+        element.classList.toggle(
+          "hidden",
+          state.permissions[permission] !== true
+        );
+
+      });
+
+    }
+
+    async function loadAllData() {
+
+      await Promise.all([
+        loadDashboard(),
+        loadActivities(),
+        loadContingents()
+      ]);
+
+    }
+
+
+    /* =====================================================
+       NAVIGATION
+       ===================================================== */
+
+    const pageTitles = {
+      overview: "Overview",
+      activities: "PR Activities",
+      points: "Award / Deduct Points",
+      history: "Transaction History"
+    };
+
+    function showPage(pageName) {
+
+      const permissionMap = {
+        overview: "PR_VIEW",
+        activities: "PR_ACTIVITIES_MANAGE",
+        points: "PR_POINTS_MANAGE",
+        history: "PR_HISTORY_VIEW"
+      };
+
+      const requiredPermission = permissionMap[pageName];
+
+      if (
+        requiredPermission &&
+        state.permissions[requiredPermission] !== true
+      ) {
+        showToast("You do not have permission to access this section.", "error");
+        return;
+      }
+
+      document.querySelectorAll(".page").forEach(page => {
+        page.classList.add("hidden");
+      });
+
+      const target = $("page-" + pageName);
+
+      if (!target) return;
+
+      target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.page === pageName
+        );
+      });
+
+      $("topTitle").textContent = pageTitles[pageName] || "IDOS PR";
+
+      $("sidebar").classList.remove("open");
+
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(button => {
+
+      button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+      });
+
+    });
+
+    $("mobileMenu").addEventListener("click", () => {
+      $("sidebar").classList.toggle("open");
+    });
+
+
+    /* =====================================================
+       DASHBOARD
+       ===================================================== */
+
+    async function loadDashboard() {
+
+      const result = await api(
+        "pr.getDashboard",
+        withToken()
+      );
+
+      state.dashboard = result;
+
+      const statistics = result.statistics || {};
+
+      $("statContingents").textContent =
+        formatNumber(statistics.activeContingents);
+
+      $("statActivities").textContent =
+        formatNumber(statistics.activeActivities);
+
+      $("statAwards").textContent =
+        formatNumber(statistics.totalAwards);
+
+      $("statNet").textContent =
+        formatNumber(statistics.netPoints);
+
+      $("statNet").className =
+        "stat-value " +
+        (Number(statistics.netPoints || 0) < 0 ? "negative" : "positive");
+
+      $("statTransactions").textContent =
+        formatNumber(statistics.transactions) + " transactions";
+
+      renderContingents(result.contingents || []);
+
+    }
+
+    function renderContingents(contingents) {
+
+      state.contingents = contingents;
+
+      const grid = $("contingentGrid");
+
+      if (!contingents.length) {
+
+        grid.innerHTML =
+          '<div class="empty-state"><strong>No active contingents</strong>There are currently no active contingents in this fest.</div>';
+
+        populateContingentSelects();
+        return;
+
+      }
+
+      grid.innerHTML = contingents.map(contingent => `
+
+        <article class="contingent-card">
+
+          <div class="contingent-code">
+            ${escapeHtml(contingent.contingentCode)}
+          </div>
+
+          <h3>${escapeHtml(contingent.contingentName)}</h3>
+
+          <div class="contingent-college">
+            ${escapeHtml(contingent.collegeName || "")}
+          </div>
+
+          <div class="contingent-points ${
+            Number(contingent.totalPoints || 0) < 0 ? "negative" : "positive"
+          }">
+            ${formatNumber(contingent.totalPoints)}
+            <span style="font-size:11px;color:#8992a4;font-weight:600;">PTS</span>
+          </div>
+
+          ${
+            state.permissions.PR_HISTORY_VIEW === true
+              ? `<button class="btn btn-light" data-view-history="${escapeHtml(contingent.contingentId)}">View Details →</button>`
+              : ""
+          }
+
+        </article>
+
+      `).join("");
+
+      grid.querySelectorAll("[data-view-history]").forEach(button => {
+
+        button.addEventListener("click", async () => {
+
+          const contingentId = button.dataset.viewHistory;
+
+          $("historyContingent").value = contingentId;
+
+          showPage("history");
+
+          await loadHistory();
+
+        });
+
+      });
+
+      populateContingentSelects();
+
+    }
+
+    async function refreshDashboard() {
+
+      try {
+        await loadDashboard();
+        await loadContingents();
+        showToast("Dashboard refreshed.");
+      } catch (error) {
+        showToast(error.message, "error");
+      }
+
+    }
+
+
+    /* =====================================================
+       CONTINGENTS
+       ===================================================== */
+
+    async function loadContingents() {
+
+      const result = await api(
+        "pr.getContingents",
+        withToken()
+      );
+
+      state.contingents = result.contingents || [];
+
+      populateContingentSelects();
+
+      // Dashboard response is the primary source for standings.
+      // Keep its totals if already loaded.
+      if (!state.dashboard) {
+        renderContingents(state.contingents);
+      }
+
+    }
+
+    function populateContingentSelects() {
+
+      const selects = [
+        $("transactionContingent"),
+        $("historyContingent")
+      ];
+
+      selects.forEach(select => {
+
+        const previous = select.value;
+
+        select.innerHTML =
+          '<option value="">Select contingent</option>';
+
+        state.contingents.forEach(contingent => {
+
+          const option = document.createElement("option");
+
+          option.value = contingent.contingentId;
+          option.textContent =
+            contingent.contingentCode + " — " +
+            contingent.contingentName;
+
+          select.appendChild(option);
+
+        });
+
+        if (
+          previous &&
+          state.contingents.some(c => c.contingentId === previous)
+        ) {
+          select.value = previous;
+        }
+
+      });
+
+    }
+
+
+    /* =====================================================
+       ACTIVITY MANAGEMENT
+       ===================================================== */
+
+    async function loadActivities() {
+
+      const result = await api(
+        "pr.getActivities",
+        withToken()
+      );
+
+      state.activities = result.activities || [];
+
+      renderActivities();
+      populateActivitySelect();
+
+    }
+
+    function renderActivities() {
+
+      const search = $("activitySearch").value.trim().toLowerCase();
+      const statusFilter = $("activityStatusFilter").value;
+
+      const filtered = state.activities.filter(activity => {
+
+        const matchesSearch =
+          String(activity.activityName || "").toLowerCase().includes(search) ||
+          String(activity.description || "").toLowerCase().includes(search);
+
+        const matchesStatus =
+          statusFilter === "ALL" ||
+          String(activity.status).toUpperCase() === statusFilter;
+
+        return matchesSearch && matchesStatus;
+
+      });
+
+      const tbody = $("activitiesTable");
+
+      if (!filtered.length) {
+
+        tbody.innerHTML =
+          '<tr><td colspan="4" class="empty-state">No activities match your search.</td></tr>';
+
+        return;
+
+      }
+
+      tbody.innerHTML = filtered.map(activity => {
+
+        const active =
+          String(activity.status).toUpperCase() === "ACTIVE";
+
+        return `
+
+          <tr>
+
+            <td>
+              <strong>${escapeHtml(activity.activityName)}</strong>
+              <div class="muted" style="margin-top:4px;max-width:330px;">
+                ${escapeHtml(activity.description || "")}
+              </div>
+            </td>
+
+            <td>
+              ${
+                activity.maxPoints === null
+                  ? "—"
+                  : formatNumber(activity.maxPoints)
+              }
+            </td>
+
+            <td>
+              <span class="pill ${active ? "pill-active" : "pill-inactive"}">
+                ${active ? "ACTIVE" : "INACTIVE"}
+              </span>
+            </td>
+
+            <td>
+              ${
+                active
+                  ? `
+                    <div class="inline-actions">
+                      <button class="btn btn-light" data-edit-activity="${escapeHtml(activity.activityId)}">Edit</button>
+                      <button class="btn btn-danger" data-deactivate-activity="${escapeHtml(activity.activityId)}">Deactivate</button>
+                    </div>
+                  `
+                  : '<span class="muted">No actions</span>'
+              }
+            </td>
+
+          </tr>
+
+        `;
+
+      }).join("");
+
+      tbody.querySelectorAll("[data-edit-activity]").forEach(button => {
+
+        button.addEventListener("click", () => {
+          editActivity(button.dataset.editActivity);
+        });
+
+      });
+
+      tbody.querySelectorAll("[data-deactivate-activity]").forEach(button => {
+
+        button.addEventListener("click", () => {
+          deactivateActivity(button.dataset.deactivateActivity);
+        });
+
+      });
+
+    }
+
+    function populateActivitySelect() {
+
+      const select = $("transactionActivity");
+      const previous = select.value;
+
+      select.innerHTML = '<option value="">Select activity</option>';
+
+      state.activities
+        .filter(activity =>
+          String(activity.status).toUpperCase() === "ACTIVE"
+        )
+        .forEach(activity => {
+
+          const option = document.createElement("option");
+
+          option.value = activity.activityId;
+          option.textContent = activity.activityName;
+
+          select.appendChild(option);
+
+        });
+
+      if (
+        previous &&
+        Array.from(select.options).some(option => option.value === previous)
+      ) {
+        select.value = previous;
+      }
+
+    }
+
+    function resetActivityForm() {
+
+      $("activityForm").reset();
+      $("activityId").value = "";
+      $("activityFormTitle").textContent = "Create Activity";
+      $("saveActivityButton").textContent = "Create Activity";
+      $("cancelActivityEdit").classList.add("hidden");
+
+    }
+
+    function editActivity(activityId) {
+
+      const activity = state.activities.find(item =>
+        item.activityId === activityId
+      );
+
+      if (!activity) return;
+
+      $("activityId").value = activity.activityId;
+      $("activityName").value = activity.activityName || "";
+      $("activityDescription").value = activity.description || "";
+      $("activityMaxPoints").value =
+        activity.maxPoints === null ? "" : activity.maxPoints;
+
+      $("activityFormTitle").textContent = "Edit Activity";
+      $("saveActivityButton").textContent = "Save Changes";
+      $("cancelActivityEdit").classList.remove("hidden");
+
+      $("activityForm").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+    }
+
+    async function saveActivity(event) {
+
+      event.preventDefault();
+
+      const activityId = $("activityId").value;
+
+      const payload = {
+        activityName: $("activityName").value.trim(),
+        description: $("activityDescription").value.trim(),
+        maxPoints: $("activityMaxPoints").value
+      };
+
+      const button = $("saveActivityButton");
+
+      try {
+
+        setButtonLoading(button, true);
+
+        if (activityId) {
+
+          await api(
+            "pr.updateActivity",
+            withToken({
+              ...payload,
+              activityId: activityId
+            })
+          );
+
+          showToast("Activity updated successfully.");
+
+        } else {
+
+          await api(
+            "pr.createActivity",
+            withToken(payload)
+          );
+
+          showToast("Activity created successfully.");
+
+        }
+
+        resetActivityForm();
+        await loadActivities();
+        await loadDashboard();
+
+      } catch (error) {
+
+        showToast(error.message, "error");
+
+      } finally {
+
+        setButtonLoading(button, false);
+
+      }
+
+    }
+
+    async function deactivateActivity(activityId) {
+
+      const activity = state.activities.find(item =>
+        item.activityId === activityId
+      );
+
+      if (!activity) return;
+
+      const confirmed = confirm(
+        'Deactivate "' + activity.activityName + '"?\n\n' +
+        "Historical transactions linked to this activity will be preserved."
+      );
+
+      if (!confirmed) return;
+
+      try {
+
+        await api(
+          "pr.deactivateActivity",
+          withToken({
+            activityId: activityId
+          })
+        );
+
+        showToast("Activity deactivated.");
+
+        await loadActivities();
+        await loadDashboard();
+
+      } catch (error) {
+
+        showToast(error.message, "error");
+
+      }
+
+    }
+
+
+    /* =====================================================
+       POINT TRANSACTIONS
+       ===================================================== */
+
+    function updateTransactionTypeUI() {
+
+      const type = $("transactionType").value;
+
+      const isActivity =
+        type === "ACTIVITY_AWARD" ||
+        type === "ACTIVITY_DEDUCTION";
+
+      $("activityField").classList.toggle("hidden", !isActivity);
+
+      $("transactionActivity").required = isActivity;
+
+      if (!isActivity) {
+        $("transactionActivity").value = "";
+      }
+
+    }
+
+    async function createTransaction(event) {
+
+      event.preventDefault();
+
+      const payload = {
+        contingentId: $("transactionContingent").value,
+        transactionType: $("transactionType").value,
+        activityId: $("transactionActivity").value,
+        points: $("transactionPoints").value,
+        reason: $("transactionReason").value.trim(),
+        remarks: $("transactionRemarks").value.trim()
+      };
+
+      const button = $("submitTransaction");
+
+      try {
+
+        setButtonLoading(button, true, "Recording...");
+
+        const result = await api(
+          "pr.createTransaction",
+          withToken(payload)
+        );
+
+        $("transactionForm").reset();
+        updateTransactionTypeUI();
+
+        showToast(
+          result.message || "Transaction recorded successfully."
+        );
+
+        await loadDashboard();
+        await loadContingents();
+
+      } catch (error) {
+
+        showToast(error.message, "error");
+
+      } finally {
+
+        setButtonLoading(button, false);
+
+      }
+
+    }
+
+
+    /* =====================================================
+       TRANSACTION HISTORY
+       ===================================================== */
+
+    async function loadHistory() {
+
+      const contingentId = $("historyContingent").value;
+
+      if (!contingentId) {
+        showToast("Select a contingent first.", "error");
+        return;
+      }
+
+      const button = $("loadHistory");
+
+      try {
+
+        setButtonLoading(button, true, "Loading...");
+
+        const result = await api(
+          "pr.getTransactionHistory",
+          withToken({
+            contingentId: contingentId
+          })
+        );
+
+        state.history = result.transactions || [];
+        state.selectedContingent = contingentId;
+
+        renderHistory(result);
+
+      } catch (error) {
+
+        showToast(error.message, "error");
+
+      } finally {
+
+        setButtonLoading(button, false);
+
+      }
+
+    }
+
+    function renderHistory(result) {
+
+      const contingent = result.contingent || {};
+
+      const net = state.history.reduce((sum, transaction) => {
+        return sum + Number(transaction.signedPoints || 0);
+      }, 0);
+
+      $("historySummary").classList.remove("hidden");
+
+      $("historySummary").innerHTML = `
+        <strong>${escapeHtml(contingent.contingentCode || "")}
+        — ${escapeHtml(contingent.contingentName || "")}</strong>
+        <div style="margin-top:7px;">
+          ${state.history.length} transaction(s)
+          &nbsp; · &nbsp;
+          Net points:
+          <strong class="${net < 0 ? "negative" : "positive"}">
+            ${formatNumber(net)}
+          </strong>
+        </div>
+      `;
+
+      const tbody = $("historyTable");
+
+      if (!state.history.length) {
+
+        tbody.innerHTML =
+          '<tr><td colspan="7" class="empty-state">No transactions recorded for this contingent.</td></tr>';
+
+        return;
+
+      }
+
+      tbody.innerHTML = state.history.map(transaction => {
+
+        const positive = Number(transaction.signedPoints) >= 0;
+
+        const typeLabel = {
+          ACTIVITY_AWARD: "Activity Award",
+          ACTIVITY_DEDUCTION: "Activity Deduction",
+          MANUAL_ADD: "Manual Addition",
+          MANUAL_DEDUCT: "Manual Deduction"
+        }[transaction.transactionType] || transaction.transactionType;
+
+        const actions = [];
+
+        if (
+          transaction.canEdit === true &&
+          state.permissions.PR_POINTS_MANAGE === true
+        ) {
+          actions.push(
+            `<button class="btn btn-light" data-edit-transaction="${escapeHtml(transaction.transactionId)}">Edit</button>`
+          );
+        }
+
+        actions.push(
+          `<button class="btn btn-light" data-view-audit="${escapeHtml(transaction.transactionId)}">Audit</button>`
+        );
+
+        return `
+
+          <tr>
+
+            <td>${escapeHtml(formatDate(transaction.createdAt))}</td>
+
+            <td>
+              <span class="pill ${
+                positive ? "pill-positive" : "pill-negative"
+              }">
+                ${escapeHtml(typeLabel)}
+              </span>
+            </td>
+
+            <td>${escapeHtml(transaction.activityName || "—")}</td>
+
+            <td style="min-width:180px;">
+              <strong>${escapeHtml(transaction.reason || "")}</strong>
+              ${
+                transaction.remarks
+                  ? `<div class="muted" style="margin-top:4px;">${escapeHtml(transaction.remarks)}</div>`
+                  : ""
+              }
+            </td>
+
+            <td class="${positive ? "positive" : "negative"}" style="font-weight:850;">
+              ${positive ? "+" : ""}${formatNumber(transaction.signedPoints)}
+            </td>
+
+            <td>
+              ${escapeHtml(transaction.createdByName || transaction.createdByEmail || "—")}
+            </td>
+
+            <td>
+              <div class="inline-actions">
+                ${actions.join("")}
+              </div>
+            </td>
+
+          </tr>
+
+        `;
+
+      }).join("");
+
+      tbody.querySelectorAll("[data-edit-transaction]").forEach(button => {
+
+        button.addEventListener("click", () => {
+          openTransactionEdit(button.dataset.editTransaction);
+        });
+
+      });
+
+      tbody.querySelectorAll("[data-view-audit]").forEach(button => {
+
+        button.addEventListener("click", () => {
+          loadAudit(button.dataset.viewAudit);
+        });
+
+      });
+
+    }
+
+
+    /* =====================================================
+       EDIT TRANSACTION
+       ===================================================== */
+
+    function openTransactionEdit(transactionId) {
+
+      const transaction = state.history.find(item =>
+        item.transactionId === transactionId
+      );
+
+      if (!transaction || transaction.canEdit !== true) {
+        showToast("You cannot edit this transaction.", "error");
+        return;
+      }
+
+      $("editTransactionId").value = transaction.transactionId;
+      $("editPoints").value = transaction.points;
+      $("editReason").value = transaction.reason || "";
+      $("editRemarks").value = transaction.remarks || "";
+      $("editAuditReason").value = "";
+
+      $("transactionEditPanel").classList.remove("hidden");
+
+      $("transactionEditPanel").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+    }
+
+    function closeTransactionEdit() {
+
+      $("transactionEditPanel").classList.add("hidden");
+      $("editTransactionForm").reset();
+      $("editTransactionId").value = "";
+
+    }
+
+    async function saveTransactionEdit(event) {
+
+      event.preventDefault();
+
+      const payload = {
+        transactionId: $("editTransactionId").value,
+        points: $("editPoints").value,
+        reason: $("editReason").value.trim(),
+        remarks: $("editRemarks").value.trim(),
+        editReason: $("editAuditReason").value.trim()
+      };
+
+      const button = $("saveTransactionEdit");
+
+      try {
+
+        setButtonLoading(button, true, "Saving...");
+
+        await api(
+          "pr.updateTransaction",
+          withToken(payload)
+        );
+
+        closeTransactionEdit();
+
+        showToast("Transaction updated and audit record saved.");
+
+        await loadHistory();
+        await loadDashboard();
+        await loadContingents();
+
+      } catch (error) {
+
+        showToast(error.message, "error");
+
+      } finally {
+
+        setButtonLoading(button, false);
+
+      }
+
+    }
+
+
+    /* =====================================================
+       AUDIT TRAIL
+       ===================================================== */
+
+    async function loadAudit(transactionId) {
+
+      try {
+
+        const result = await api(
+          "pr.getTransactionAudit",
+          withToken({
+            transactionId: transactionId
+          })
+        );
+
+        renderAudit(result);
+
+      } catch (error) {
+
+        showToast(error.message, "error");
+
+      }
+
+    }
+
+    function renderAudit(result) {
+
+      const panel = $("auditPanel");
+      const content = $("auditContent");
+
+      panel.classList.remove("hidden");
+
+      const records = result.history || [];
+
+      if (!records.length) {
+
+        content.innerHTML = `
+          <div class="empty-state">
+            <strong>No edits recorded</strong>
+            This transaction has not been edited.
+          </div>
+        `;
+
+      } else {
+
+        content.innerHTML = records.map(record => {
+
+          let before = {};
+          let after = {};
+
+          try {
+            before = JSON.parse(record.beforeValue || "{}");
+            after = JSON.parse(record.afterValue || "{}");
+          } catch (error) {
+            before = {};
+            after = {};
+          }
+
+          return `
+
+            <div class="detail-box" style="margin-bottom:12px;">
+
+              <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <strong>Transaction edited</strong>
+                <span class="muted">${escapeHtml(formatDate(record.timestamp))}</span>
+              </div>
+
+              <div style="margin-top:8px;">
+                <strong>Edited by:</strong>
+                ${escapeHtml(record.actorEmail || record.actorUserId || "—")}
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;">
+
+                <div>
+                  <strong>Previous values</strong>
+                  <div class="muted" style="margin-top:5px;">
+                    Points: ${escapeHtml(formatNumber(before.points))}<br>
+                    Reason: ${escapeHtml(before.reason || "—")}<br>
+                    Remarks: ${escapeHtml(before.remarks || "—")}
+                  </div>
+                </div>
+
+                <div>
+                  <strong>Updated values</strong>
+                  <div class="muted" style="margin-top:5px;">
+                    Points: ${escapeHtml(formatNumber(after.points))}<br>
+                    Reason: ${escapeHtml(after.reason || "—")}<br>
+                    Remarks: ${escapeHtml(after.remarks || "—")}
+                  </div>
+                </div>
+
+              </div>
+
+              <div style="margin-top:12px;">
+                <strong>Edit reason:</strong>
+                ${escapeHtml(record.reason || "—")}
+              </div>
+
+            </div>
+
+          `;
+
+        }).join("");
+
+      }
+
+      panel.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+    }
+
+
+    /* =====================================================
+       EVENT LISTENERS
+       ===================================================== */
+
+    $("loginForm").addEventListener("submit", async event => {
+
+      event.preventDefault();
+
+      clearLoginError();
+
+      const button = $("loginButton");
+
+      const festId = $("festId").value.trim();
+      const email = $("email").value.trim();
+      const pin = $("pin").value.trim();
+
+      try {
+
+        setButtonLoading(button, true, "Signing in...");
+
+        await login(festId, email, pin);
+
+      } catch (error) {
+
+        state.token = "";
+        sessionStorage.removeItem(SESSION_KEY);
+
+        showLoginError(error.message);
+
+      } finally {
+
+        setButtonLoading(button, false);
+
+      }
+
+    });
+
+    $("logoutButton").addEventListener("click", logout);
+
+    $("refreshDashboard").addEventListener("click", refreshDashboard);
+
+    $("activityForm").addEventListener("submit", saveActivity);
+
+    $("cancelActivityEdit").addEventListener("click", resetActivityForm);
+
+    $("refreshActivities").addEventListener("click", async () => {
+
+      try {
+        await loadActivities();
+        showToast("Activities refreshed.");
+      } catch (error) {
+        showToast(error.message, "error");
+      }
+
+    });
+
+    $("activitySearch").addEventListener("input", renderActivities);
+    $("activityStatusFilter").addEventListener("change", renderActivities);
+
+    $("transactionType").addEventListener("change", updateTransactionTypeUI);
+
+    $("transactionForm").addEventListener("submit", createTransaction);
+
+    $("transactionForm").addEventListener("reset", () => {
+      setTimeout(updateTransactionTypeUI, 0);
+    });
+
+    $("historyContingent").addEventListener("change", () => {
+      $("historySummary").classList.add("hidden");
+      $("historyTable").innerHTML =
+        '<tr><td colspan="7" class="empty-state">Click Load History to view transactions.</td></tr>';
+    });
+
+    $("loadHistory").addEventListener("click", loadHistory);
+
+    $("editTransactionForm").addEventListener("submit", saveTransactionEdit);
+
+    $("cancelTransactionEdit").addEventListener("click", closeTransactionEdit);
+
+    $("closeAudit").addEventListener("click", () => {
+      $("auditPanel").classList.add("hidden");
+    });
+
+
+    /* =====================================================
+       STARTUP
+       ===================================================== */
+
+    updateTransactionTypeUI();
+
+    restoreSession();
+
+  </script>
+
+</body>
+</html>
