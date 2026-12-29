@@ -789,7 +789,7 @@
             <div class="panel-heading">
               <div>
                 <h3 id="activityFormTitle">Create Activity</h3>
-                <p>Maximum points are a reference only and do not enforce a cap.</p>
+                <p>Maximum points are enforced cumulatively per contingent for this activity. Deductions do not restore award capacity.</p>
               </div>
             </div>
 
@@ -803,7 +803,7 @@
                 </div>
 
                 <div class="field">
-                  <label for="activityMaxPoints">REFERENCE MAXIMUM POINTS</label>
+                  <label for="activityMaxPoints">MAXIMUM POINTS PER CONTINGENT</label>
                   <input id="activityMaxPoints" type="number" min="0.01" max="1000000" step="any" placeholder="Optional">
                 </div>
 
@@ -843,7 +843,7 @@
                 <thead>
                   <tr>
                     <th>Activity</th>
-                    <th>Reference points</th>
+                    <th>Maximum points</th>
                     <th>Status</th>
                     <th>Actions</th>
                   </tr>
@@ -866,7 +866,7 @@
 
           <div class="panel">
             <div class="notice">
-              Points are entered as positive numbers. The transaction type determines whether they are added or deducted. Every transaction requires a reason.
+              Points are entered as positive numbers. The transaction type determines whether they are added or deducted. Every transaction requires a reason. Activity awards are subject to the activity's cumulative maximum per contingent; activity deductions do not restore award capacity.
             </div>
 
             <form id="transactionForm">
@@ -935,7 +935,7 @@
             <div class="panel-heading">
               <div>
                 <h3>Select Contingent</h3>
-                <p>View the complete PR points ledger for a contingent.</p>
+                <p>View the complete PR points ledger for a contingent. This history refreshes automatically every 5 seconds while open.</p>
               </div>
             </div>
 
@@ -1052,6 +1052,10 @@
       activities: [],
       history: [],
       selectedContingent: "",
+      currentPage: "overview",
+      refreshTimer: null,
+      refreshInProgress: false,
+      historyLoading: false,
       toastTimer: null
     };
 
@@ -1257,6 +1261,7 @@
 
     function clearLocalSession() {
 
+      stopAutoRefresh();
       sessionStorage.removeItem(SESSION_KEY);
 
       state.token = "";
@@ -1326,6 +1331,7 @@
       await loadAllData();
 
       showPage("overview");
+      startAutoRefresh();
 
     }
 
@@ -1352,6 +1358,51 @@
         loadContingents()
       ]);
 
+    }
+
+
+    /* =====================================================
+       AUTOMATIC REFRESH
+       ===================================================== */
+
+    function startAutoRefresh() {
+      stopAutoRefresh();
+
+      state.refreshTimer = setInterval(() => {
+        if (!state.token || document.visibilityState === "hidden") return;
+        if (state.refreshInProgress) return;
+
+        state.refreshInProgress = true;
+
+        (async () => {
+          try {
+            if (state.currentPage === "overview") {
+              await loadDashboard();
+              await loadContingents();
+            } else if (
+              state.currentPage === "history" &&
+              $("historyContingent").value &&
+              $("transactionEditPanel").classList.contains("hidden") &&
+              $("auditPanel").classList.contains("hidden")
+            ) {
+              await loadHistory({ silent: true });
+            }
+          } catch (error) {
+            // Background refresh failures stay quiet; manual actions surface errors.
+            console.warn("PR automatic refresh:", error.message);
+          } finally {
+            state.refreshInProgress = false;
+          }
+        })();
+      }, 5000);
+    }
+
+    function stopAutoRefresh() {
+      if (state.refreshTimer) {
+        clearInterval(state.refreshTimer);
+        state.refreshTimer = null;
+      }
+      state.refreshInProgress = false;
     }
 
 
@@ -1394,6 +1445,7 @@
       if (!target) return;
 
       target.classList.remove("hidden");
+      state.currentPage = pageName;
 
       document.querySelectorAll(".nav-btn").forEach(button => {
         button.classList.toggle(
@@ -1515,8 +1567,6 @@
           $("historyContingent").value = contingentId;
 
           showPage("history");
-
-          await loadHistory();
 
         });
 
@@ -1950,20 +2000,24 @@
        TRANSACTION HISTORY
        ===================================================== */
 
-    async function loadHistory() {
+    async function loadHistory(options = {}) {
 
+      const silent = options.silent === true;
       const contingentId = $("historyContingent").value;
 
       if (!contingentId) {
-        showToast("Select a contingent first.", "error");
+        if (!silent) showToast("Select a contingent first.", "error");
         return;
       }
+
+      if (state.historyLoading) return;
+      state.historyLoading = true;
 
       const button = $("loadHistory");
 
       try {
 
-        setButtonLoading(button, true, "Loading...");
+        if (!silent) setButtonLoading(button, true, "Loading...");
 
         const result = await api(
           "pr.getTransactionHistory",
@@ -1972,6 +2026,9 @@
           })
         );
 
+        // Ignore a response if the user selected a different contingent mid-request.
+        if ($("historyContingent").value !== contingentId) return;
+
         state.history = result.transactions || [];
         state.selectedContingent = contingentId;
 
@@ -1979,11 +2036,13 @@
 
       } catch (error) {
 
-        showToast(error.message, "error");
+        if (!silent) showToast(error.message, "error");
+        else console.warn("PR history auto-refresh:", error.message);
 
       } finally {
 
-        setButtonLoading(button, false);
+        state.historyLoading = false;
+        if (!silent) setButtonLoading(button, false);
 
       }
 
@@ -2378,9 +2437,17 @@
     });
 
     $("historyContingent").addEventListener("change", () => {
+      state.history = [];
+      state.selectedContingent = "";
       $("historySummary").classList.add("hidden");
+      $("transactionEditPanel").classList.add("hidden");
+      $("auditPanel").classList.add("hidden");
       $("historyTable").innerHTML =
-        '<tr><td colspan="7" class="empty-state">Click Load History to view transactions.</td></tr>';
+        '<tr><td colspan="7" class="empty-state">Loading contingent history...</td></tr>';
+
+      if ($("historyContingent").value) loadHistory();
+      else $("historyTable").innerHTML =
+        '<tr><td colspan="7" class="empty-state">Select a contingent to view its history.</td></tr>';
     });
 
     $("loadHistory").addEventListener("click", loadHistory);
